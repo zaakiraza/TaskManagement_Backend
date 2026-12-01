@@ -1,12 +1,22 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, inject, signal } from '@angular/core';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { AuthService } from './core/auth.service';
 
 @Component({
-  imports: [RouterOutlet],
+  imports: [RouterLink, RouterLinkActive, RouterOutlet],
   selector: 'app-root',
-  styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('frontend');
+  readonly auth = inject(AuthService);
+  readonly signOutError = signal('');
+
+  async signOut(): Promise<void> {
+    this.signOutError.set('');
+    try {
+      await this.auth.logout();
+    } catch {
+      this.signOutError.set('Could not sign out because the server is unreachable. Please try again.');
+    }
+  }
 }

@@ -4,7 +4,7 @@ import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { User } from './models';
 
-const API = 'http://localhost:8000/api';
+const API = 'https://task-management-delta-amber.vercel.app/api';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {

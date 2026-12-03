@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { Comment, Task, TaskPage, TaskPriority, TaskStatus, User } from './models';
 
-const API = 'http://localhost:8000/api';
+const API = 'https://task-management-delta-amber.vercel.app/api';
 
 @Injectable({ providedIn: 'root' })
 export class TaskboardApi {

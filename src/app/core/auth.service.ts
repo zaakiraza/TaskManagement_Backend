@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { User } from './models';
 import { environment } from '../../environments/environment';
+import { accessTokenStorage } from './access-token.storage';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -20,6 +21,7 @@ export class AuthService {
       console.log(response.user);
     } catch (error) {
       if (!(error instanceof HttpErrorResponse) || error.status !== 401) throw error;
+      accessTokenStorage.clear();
       this.currentUser.set(null);
     }
     this.loaded = true;
@@ -28,8 +30,9 @@ export class AuthService {
 
   async login(email: string, password: string): Promise<void> {
     const response = await firstValueFrom(
-      this.http.post<{ user: User }>(`${environment.apiUrl}/auth/login`, { email, password }),
+      this.http.post<{ user: User; token: string }>(`${environment.apiUrl}/auth/login`, { email, password }),
     );
+    accessTokenStorage.set(response.token);
     this.currentUser.set(response.user);
     this.loaded = true;
     await this.router.navigateByUrl('/board');
@@ -40,11 +43,7 @@ export class AuthService {
   }
 
   async logout(): Promise<void> {
-    try {
-      await firstValueFrom(this.http.post(`${environment.apiUrl}/auth/logout`, {}));
-    } catch (error) {
-      if (!(error instanceof HttpErrorResponse) || error.status !== 401) throw error;
-    }
+    accessTokenStorage.clear();
     this.currentUser.set(null);
     this.loaded = true;
     await this.router.navigateByUrl('/login');

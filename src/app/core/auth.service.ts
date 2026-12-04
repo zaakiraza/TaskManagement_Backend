@@ -3,8 +3,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { User } from './models';
-
-const API = 'https://task-management-delta-amber.vercel.app/api';
+import { environment } from '../../environments/environment';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -16,7 +15,7 @@ export class AuthService {
   async loadCurrentUser(): Promise<User | null> {
     if (this.loaded) return this.currentUser();
     try {
-      const response = await firstValueFrom(this.http.get<{ user: User }>(`${API}/auth/me`));
+      const response = await firstValueFrom(this.http.get<{ user: User }>(`${environment.apiUrl}/auth/me`));
       this.currentUser.set(response.user);
       console.log(response.user);
     } catch (error) {
@@ -29,7 +28,7 @@ export class AuthService {
 
   async login(email: string, password: string): Promise<void> {
     const response = await firstValueFrom(
-      this.http.post<{ user: User }>(`${API}/auth/login`, { email, password }),
+      this.http.post<{ user: User }>(`${environment.apiUrl}/auth/login`, { email, password }),
     );
     this.currentUser.set(response.user);
     this.loaded = true;
@@ -37,12 +36,12 @@ export class AuthService {
   }
 
   async verifyEmail(token: string, password: string): Promise<void> {
-    await firstValueFrom(this.http.post(`${API}/auth/verify-email`, { token, password }));
+    await firstValueFrom(this.http.post(`${environment.apiUrl}/auth/verify-email`, { token, password }));
   }
 
   async logout(): Promise<void> {
     try {
-      await firstValueFrom(this.http.post(`${API}/auth/logout`, {}));
+      await firstValueFrom(this.http.post(`${environment.apiUrl}/auth/logout`, {}));
     } catch (error) {
       if (!(error instanceof HttpErrorResponse) || error.status !== 401) throw error;
     }

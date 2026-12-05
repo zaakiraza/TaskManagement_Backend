@@ -4,6 +4,7 @@
       <a class="brand" routerLink="/board"><span class="brand-mark">K</span><span>kanboard</span></a>
       <nav class="main-nav" aria-label="Main navigation">
         <a routerLink="/board" routerLinkActive="active">My board</a>
+        <a routerLink="/assistant" routerLinkActive="active">Assistant</a>
         @if (user.role === 'admin') {
           <a routerLink="/admin/users" routerLinkActive="active">People</a>
           <a routerLink="/admin/tasks/new" routerLinkActive="active">New task</a>

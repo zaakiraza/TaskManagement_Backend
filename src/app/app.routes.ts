@@ -18,6 +18,11 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/task-board.page').then((module) => module.TaskBoardPage),
   },
   {
+    path: 'assistant',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pages/assistant.page').then((module) => module.AssistantPage),
+  },
+  {
     path: 'tasks/:taskId',
     canActivate: [authGuard],
     loadComponent: () => import('./pages/task-detail.page').then((module) => module.TaskDetailPage),
